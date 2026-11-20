@@ -3,6 +3,7 @@ from flask import Flask, render_template, request, redirect, url_for, flash, ses
 from config import Config
 from models import db, User
 
+
 app = Flask(__name__)
 
 # Load configuration
@@ -17,6 +18,7 @@ def home():
     return render_template("index.html")
 
 
+<<<<<<< HEAD
 @app.route("/login", methods=["GET", "POST"])
 def login():
 
@@ -43,6 +45,12 @@ def logout():
     session.clear()
     flash("You have been logged out.", "success")
     return redirect(url_for("home"))
+=======
+@app.route('/register', methods=['GET', 'POST'])
+def register():
+    return render_template('register.html')
+
+>>>>>>> 7a6e778 (register)
 
 
 if __name__ == "__main__":

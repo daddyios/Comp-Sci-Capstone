@@ -9,6 +9,12 @@
 
     <h1>Welcome Back</h1>
     <p>Please enter your credentials to log in.</p>
+    <div class="auth-footer">
+        <p>
+            Don't have an account?
+            <a href="{{ url_for('register') }}">Create an Account</a>
+        </p>
+    </div>
 
     <form method="POST" action="{{ url_for('login') }}">
 
