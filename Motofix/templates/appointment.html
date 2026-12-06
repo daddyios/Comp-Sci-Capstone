@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="appointment-container">
+
+    <h1>Book an Appointment</h1>
+    <p>Schedule your next vehicle service with MotoFix.</p>
+
+    <form method="POST" action="{{ url_for('appointment') }}">
+
+        <label>Service</label>
+        <select name="service" required>
+            <option value="">Select a service</option>
+            <option value="Oil Change">Oil Change</option>
+            <option value="Brake Inspection">Brake Inspection</option>
+            <option value="Tire Replacement">Tire Replacement</option>
+            <option value="Engine Diagnostics">Engine Diagnostics</option>
+            <option value="General Maintenance">General Maintenance</option>
+        </select>
+
+        <label>Vehicle Information</label>
+        <input
+            type="text"
+            name="vehicle"
+            placeholder="e.g. 2020 Honda Civic"
+            required
+        >
+
+        <label>Appointment Date</label>
+        <input
+            type="date"
+            name="appointment_date"
+            required
+        >
+
+        <label>Appointment Time</label>
+        <select name="appointment_time" required>
+            <option value="">Select a time</option>
+            <option value="09:00">9:00 AM</option>
+            <option value="10:00">10:00 AM</option>
+            <option value="11:00">11:00 AM</option>
+            <option value="13:00">1:00 PM</option>
+            <option value="14:00">2:00 PM</option>
+            <option value="15:00">3:00 PM</option>
+        </select>
+
+        <label>Additional Notes</label>
+        <textarea
+            name="notes"
+            placeholder="Describe any issues with your vehicle..."
+        ></textarea>
+
+        <button type="submit">Book Appointment</button>
+
+    </form>
+
+</div>
+
+{% endblock %}

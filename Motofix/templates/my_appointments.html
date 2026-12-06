@@ -1,0 +1,97 @@
+```html
+{% extends "base.html" %}
+
+{% block title %}My Appointments | MotoFix{% endblock %}
+
+{% block content %}
+
+<section class="my-appointments-page">
+
+    <div class="my-appointments-container">
+
+        <div class="appointments-header">
+            <h1>My Appointments</h1>
+            <p>View and keep track of your MotoFix bookings.</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% if appointments %}
+
+            <div class="appointments-list">
+
+                {% for appointment in appointments %}
+
+                    <div class="appointment-card">
+
+                        <div class="appointment-card-header">
+                            <h2>{{ appointment.service }}</h2>
+
+                            <span class="appointment-status status-{{ appointment.status|lower }}">
+                                {{ appointment.status }}
+                            </span>
+                        </div>
+
+                        <div class="appointment-details">
+
+                            <div class="appointment-detail">
+                                <span>Vehicle</span>
+                                <strong>{{ appointment.vehicle }}</strong>
+                            </div>
+
+                            <div class="appointment-detail">
+                                <span>Date</span>
+                                <strong>{{ appointment.appointment_date.strftime('%B %d, %Y') }}</strong>
+                            </div>
+
+                            <div class="appointment-detail">
+                                <span>Time</span>
+                                <strong>{{ appointment.appointment_time.strftime('%I:%M %p') }}</strong>
+                            </div>
+
+                            <div class="appointment-detail">
+                                <span>Booking Date</span>
+                                <strong>{{ appointment.created_at.strftime('%B %d, %Y') if appointment.created_at else 'N/A' }}</strong>
+                            </div>
+
+                        </div>
+
+                        {% if appointment.notes %}
+                            <div class="appointment-notes">
+                                <span>Additional Notes</span>
+                                <p>{{ appointment.notes }}</p>
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="no-appointments">
+                <h2>No Appointments Yet</h2>
+                <p>You haven't booked any appointments with MotoFix.</p>
+
+                <a href="{{ url_for('appointment') }}" class="auth-button">
+                    Book an Appointment
+                </a>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

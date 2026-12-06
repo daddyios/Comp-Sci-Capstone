@@ -25,36 +25,53 @@
 <body>
 
     <!-- HEADER -->
-    <header class="navbar">
+    
+<!-- HEADER -->
+<header class="navbar">
 
-        <!-- LOGO -->
-        <div class="navbar-brand">
-            Moto Fix
-        </div>
+    <!-- LOGO -->
+    <div class="navbar-brand">
+        <a href="{{ url_for('home') }}">Moto Fix</a>
+    </div>
 
-        <!-- NAVIGATION -->
-        <nav class="navbar-right">
+    <!-- NAVIGATION -->
+    
+<nav class="navbar-right">
 
-            <!-- MENU PLACEHOLDER -->
-            <button class="menu-button" aria-label="Open menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+    <a href="{{ url_for('home') }}">Home</a>
 
-            <!-- USER STATUS -->
-            <span class="guest-label">
-                Guest
-            </span>
+    {% if session.get('user_id') %}
 
-            <!-- LOGIN LINK PLACEHOLDER -->
-            <a href="/login" class="login-button">
-                Login
-            </a>
+    {% if session.get('is_admin') %}
+    <a href="{{ url_for('admin_dashboard') }}">
+        Admin Dashboard
+    </a>
+{% endif %}
+{% if session.get('is_admin') == False %}
+        <a href="{{ url_for('my_appointments') }}">My Appointments</a>
 
-        </nav>
+        <a href="{{ url_for('appointment') }}" class="login-button">
+            Book Appointment
+        </a>
+{% endif %}
+        <a href="{{ url_for('logout') }}" class="login-button">
+            Logout
+        </a>
 
-    </header>
+    {% else %}
+
+        <span class="guest-label">Guest</span>
+
+        <a href="{{ url_for('login') }}" class="login-button">
+            Login
+        </a>
+
+    {% endif %}
+
+</nav>
+
+
+</header>
 
     <!-- PAGE CONTENT -->
     <main>
@@ -67,3 +84,4 @@
 
 </body>
 </html>
+

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="appointment-container">
+
+    <h1>Appointment Booked!</h1>
+
+    <p>
+        Thank you for choosing MotoFix.
+        Your appointment has been successfully submitted.
+    </p>
+
+    <p>Your appointment status is currently: Pending</p>
+
+    <a href="{{ url_for('home') }}">Return to Home</a>
+
+</div>
+
+{% endblock %}

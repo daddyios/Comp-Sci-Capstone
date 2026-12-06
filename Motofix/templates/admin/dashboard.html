@@ -1,0 +1,135 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | MotoFix{% endblock %}
+
+{% block content %}
+
+<div class="admin-container">
+
+    <div class="admin-header">
+        <div>
+            <h1>Admin Dashboard</h1>
+            <p>Welcome to MotoFix management.</p>
+        </div>
+    </div>
+
+    <!-- DASHBOARD STATISTICS -->
+
+    <div class="admin-stats">
+
+        <div class="admin-stat-card">
+            <h3>Total Appointments</h3>
+            <p>{{ total_appointments }}</p>
+        </div>
+
+        <div class="admin-stat-card">
+            <h3>Pending</h3>
+            <p>{{ pending_appointments }}</p>
+        </div>
+
+        <div class="admin-stat-card">
+            <h3>Confirmed</h3>
+            <p>{{ confirmed_appointments }}</p>
+        </div>
+
+        <div class="admin-stat-card">
+            <h3>Completed</h3>
+            <p>{{ completed_appointments }}</p>
+        </div>
+
+        <div class="admin-stat-card">
+            <h3>Customers</h3>
+            <p>{{ total_customers }}</p>
+        </div>
+
+    </div>
+
+    <!-- RECENT APPOINTMENTS -->
+
+    <div class="admin-appointments">
+
+        <h2>Recent Appointments</h2>
+
+        {% if recent_appointments %}
+
+        <table class="admin-table">
+
+            <thead>
+                <tr>
+                    <th>Customer</th>
+                    <th>Service</th>
+                    <th>Vehicle</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                    <th>Manage Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for appointment in recent_appointments %}
+
+                <tr>
+                    <td>{{ appointment.user.full_name }}</td>
+                    <td>{{ appointment.service }}</td>
+                    <td>{{ appointment.vehicle }}</td>
+                    <td>{{ appointment.appointment_date }}</td>
+                    <td>{{ appointment.appointment_time }}</td>
+                    <td>{{ appointment.status }}</td>
+
+                    <!-- STATUS MANAGEMENT -->
+
+                    <td>
+                        <form method="POST"
+                              action="{{ url_for('update_appointment_status', appointment_id=appointment.id) }}">
+
+                            <select name="status">
+                                <option value="Pending"
+                                    {% if appointment.status == "Pending" %}selected{% endif %}>
+                                    Pending
+                                </option>
+
+                                <option value="Confirmed"
+                                    {% if appointment.status == "Confirmed" %}selected{% endif %}>
+                                    Confirmed
+                                </option>
+
+                                <option value="Completed"
+                                    {% if appointment.status == "Completed" %}selected{% endif %}>
+                                    Completed
+                                </option>
+
+                                <option value="Cancelled"
+                                    {% if appointment.status == "Cancelled" %}selected{% endif %}>
+                                    Cancelled
+                                </option>
+                            </select>
+
+                            <button type="submit" class="login-button">
+                                Update
+                            </button>
+
+                        </form>
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <p>No appointments have been booked yet.</p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}
